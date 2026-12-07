@@ -37,10 +37,24 @@ SELECT
     a.address,
     c.city,
     cy.country,
+    s.store_id
     
-
 FROM staff s
 LEFT JOIN address a ON a.address_id = s.address_id
 LEFT JOIN city c ON c.city_id = a.city_id
 LEFT JOIN country cy ON  cy.country_id = c.country_id
+;
+
+
+-- 3. Kunder som betalar mest
+SELECT
+  c.first_name,
+  c.last_name,
+  c.customer_id,
+  ROUND(SUM(p.amount), 1) AS total_spend
+
+FROM customer c
+LEFT JOIN payment p ON p.customer_id = c.customer_id
+GROUP BY c.customer_id, c.first_name, c.last_name
+ORDER BY SUM(p.amount) desc LIMIT 50
 ;
